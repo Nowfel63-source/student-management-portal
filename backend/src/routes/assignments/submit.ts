@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import Joi from 'joi';
-import { checkLateness, createReply } from 'portal-shared';
+import { checkAssignmentLateness, createReply } from 'portal-shared';
 import { AssignmentEntity, AssignmentSubmissionEntity } from '../../schemas';
 import { requireStudent } from '../../middleware/auth';
 
@@ -64,7 +64,7 @@ router.post('/assignments/:id/submission', requireStudent, async (req, res) => {
   }
 
   const submittedAt = new Date().toISOString();
-  const policy = checkLateness(assignment.due_at, submittedAt, {
+  const policy = checkAssignmentLateness(assignment.due_at, submittedAt, {
     late_penalty_percent_per_day: assignment.late_penalty_percent_per_day,
     hard_cutoff_at: assignment.hard_cutoff_at,
   });
