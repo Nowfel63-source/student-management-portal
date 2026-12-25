@@ -398,6 +398,19 @@ tbody tr:hover { background: var(--page); }
 }
 /* Stays in view while the student scrolls through questions. */
 .exam-timer { position: sticky; top: 0; z-index: 1; margin: 0 0 20px; padding: 12px 0; background: var(--page); }
+.exam-timer--low { margin-right: -12px; margin-left: -12px; padding-right: 12px; padding-left: 12px; border: 2px solid var(--err); border-radius: 8px; }
+.exam-timer--low .stat-value { color: var(--err); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .question { margin-bottom: var(--margin); padding: 28px; background: var(--surface); }
 .question > p { font-size: 18px; font-weight: 600; }
 .option {

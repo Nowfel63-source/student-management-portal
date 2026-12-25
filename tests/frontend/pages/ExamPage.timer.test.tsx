@@ -65,6 +65,23 @@ describe('ExamPage timer and autosave', () => {
     expect(within(timer).getByText('01:29')).toBeInTheDocument();
   });
 
+  it('highlights and announces once when 60 seconds remain', async () => {
+    await startExam(90);
+
+    const timer = screen.getByRole('timer');
+    expect(timer).not.toHaveClass('exam-timer--low');
+
+    await vi.advanceTimersByTimeAsync(30000);
+
+    expect(timer).toHaveClass('exam-timer--low');
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+    expect(screen.getByRole('status')).toHaveTextContent('Low time: 60 seconds remaining.');
+
+    await vi.advanceTimersByTimeAsync(5000);
+
+    expect(screen.getAllByRole('status')).toHaveLength(1);
+  });
+
   it('counts elapsed time up when there is no deadline', async () => {
     await startExam(null);
 
