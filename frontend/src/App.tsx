@@ -21,7 +21,7 @@ import PageTitle from "./components/PageTitle";
 import ErrorBoundary from "./components/ErrorBoundary";
 import StudentAssignmentsPage from "./pages/StudentAssignmentsPage";
 import StudentAssignmentDetailPage from "./pages/StudentAssignmentDetailPage";
-
+import CheckpointsPage from "./pages/CheckpointsPage";
 function NavLayout({ student, children }: { student?: boolean; children: ReactNode }) {
   return (
     <>
@@ -203,7 +203,14 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-
+          <Route
+            path="/checkpoints"
+            element={
+              <ProtectedRoute role={role}>
+                <CheckpointsPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </ErrorBoundary>
