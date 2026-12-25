@@ -76,6 +76,7 @@ export default function ExamPage() {
   }, [started, result]);
 
   const timeUp = deadline !== null && now >= deadline;
+  const lowTime = deadline !== null && !timeUp && deadline - now <= 60 * 1000;
 
   useEffect(() => {
     if (!timeUp) return;
@@ -155,10 +156,13 @@ export default function ExamPage() {
   const form = (
     <div className="exam-form">
       <h1>{exam.title}</h1>
-      <div className="exam-timer stat" role="timer" aria-live="off">
+      <div className={`exam-timer stat${lowTime ? ' exam-timer--low' : ''}`} role="timer" aria-live="off">
         <span className="stat-value">{fmtDuration(deadline !== null ? deadline - now : now - startedAt)}</span>
         <span className="stat-label">{deadline !== null ? (timeUp ? 'Time is up, submitting...' : 'Time left') : 'Elapsed'}</span>
       </div>
+      <span className="sr-only" role="status" aria-live="assertive">
+        {lowTime ? 'Low time: 60 seconds remaining.' : ''}
+      </span>
       {exam.questions.map((q, qi) => (
         <div key={qi} className="question">
           <div className="question-title">
