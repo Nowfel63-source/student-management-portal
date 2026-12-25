@@ -2,6 +2,10 @@ import path from 'node:path';
 import { mkdir } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { publicPage, seedStudent, selectOption } from './helpers';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Section C1 with rolls 3001-3003 is only used here.
 const QUESTIONS = [

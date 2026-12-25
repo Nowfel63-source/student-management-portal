@@ -13,6 +13,10 @@ export interface Assignment {
   is_team: boolean;
   submission_type: SubmissionType;
   created_at: string;
+  //ASG3
+  late_penalty_percent_per_day: number;
+  hard_cutoff_at: string | null;
+  
 }
 
 export interface AssignmentInput {
@@ -23,7 +27,13 @@ export interface AssignmentInput {
   max_marks: number;
   is_team: boolean;
   submission_type: SubmissionType;
+  //ASG3
+
+    late_penalty_percent_per_day: number;
+  hard_cutoff_at: string | null;
 }
+
+
 
 export type AssignmentUpdateInput = Omit<AssignmentInput, 'semester_id'>;
 

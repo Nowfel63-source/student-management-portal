@@ -37,4 +37,12 @@ export class AssignmentEntity {
   @ManyToOne(() => SemesterEntity)
   @JoinColumn({ name: 'semester_id' })
   semester?: SemesterEntity;
+  //asg3
+@Column({ type: 'real', default: 0 })
+late_penalty_percent_per_day!: number;
+
+@Column({ type: 'text', nullable: true, default: null })
+hard_cutoff_at!: string | null;
+
+
 }
